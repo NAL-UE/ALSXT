@@ -160,13 +160,9 @@ void UAlsxtGameplayAbilityBase::OnGiveAbility(const FGameplayAbilityActorInfo* A
 			Montage.ToSoftObjectPath(),
 			FStreamableDelegate::CreateWeakLambda(this, [this]()
 			{
-				if (!this)
-				{
-					return;
-				}
 				MontageHardPtr = this->Montage.Get();
 				UE_LOG(LogTemp, Log, TEXT("%s = %d"), *this->Montage.GetAssetName(), this->Montage.IsValid());
-			}), 
+			}),
 			FStreamableManager::AsyncLoadHighPriority
 		);
 		

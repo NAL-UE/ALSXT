@@ -9,6 +9,8 @@
 #include "Settings/AlsxtVaultingSettings.h"
 #include "Utility/AlsMacros.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(AlsxtRootMotionSource_Vaulting)
+
 FAlsxtRootMotionSource_Vaulting::FAlsxtRootMotionSource_Vaulting()
 {
 	Priority = 1000;

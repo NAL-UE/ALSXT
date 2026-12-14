@@ -1007,7 +1007,7 @@ void AAlsxtCharacter::InputViewMode()
 {
 	const FGameplayTag PreviousViewMode{ GetViewMode() };
 	auto DesiredViewMode{ FGameplayTag::EmptyTag };
-	DesiredViewMode == (GetViewMode() == AlsViewModeTags::ThirdPerson ? AlsViewModeTags::FirstPerson : AlsViewModeTags::ThirdPerson);
+	DesiredViewMode = (GetViewMode() == AlsViewModeTags::ThirdPerson ? AlsViewModeTags::FirstPerson : AlsViewModeTags::ThirdPerson);
 	if (CanSetToViewMode(DesiredViewMode)) 
 	{
 		SetViewMode(GetViewMode() == AlsViewModeTags::ThirdPerson ? AlsViewModeTags::FirstPerson : AlsViewModeTags::ThirdPerson);

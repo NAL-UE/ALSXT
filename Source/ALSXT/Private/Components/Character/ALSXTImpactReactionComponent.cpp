@@ -536,15 +536,15 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 																if (IAlsxtAIInterface::Execute_ShouldAIAvoid(GetOwner()))
 																{
 																	Montage = SelectImpactAnticipationMontage(Velocity, Stance, Side, Form, Health);
-																	DefensiveMode == ALSXTDefensiveModeTags::Anticipation;
+																	DefensiveMode = ALSXTDefensiveModeTags::Anticipation;
 
 																}
 																if (IAlsxtAIInterface::Execute_ShouldAIEnterCombatReadyMode(GetOwner()))
 																{
 																	DefensiveModeState.AnticipationMode = ALSXTDefensiveModeTags::Blocking;
-																	// DefensiveModeState.AnticipationPoseSet = SelectBlockingPoses(IALSXTCharacterInterface::Execute_GetCharacterOverlayMode(GetOwner()), Form, IALSXTCharacterInterface::Execute_GetCharacterLocomotionVariant(GetOwner()));															
+																	// DefensiveModeState.AnticipationPoseSet = SelectBlockingPoses(IALSXTCharacterInterface::Execute_GetCharacterOverlayMode(GetOwner()), Form, IALSXTCharacterInterface::Execute_GetCharacterLocomotionVariant(GetOwner()));
 																	IAlsxtCharacterInterface::Execute_SetCharacterCombatStance(GetOwner(), ALSXTCombatStanceTags::Ready);
-																	DefensiveMode == ALSXTDefensiveModeTags::Anticipation;
+																	DefensiveMode = ALSXTDefensiveModeTags::Anticipation;
 																}
 
 																if (IAlsxtAIInterface::Execute_ShouldAIBlock(GetOwner()))
@@ -553,7 +553,7 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 																	DefensiveModeState.AnticipationMode = ALSXTDefensiveModeTags::Blocking;
 																	// DefensiveModeState.AnticipationPoseSet = SelectBlockingPoses(IALSXTCharacterInterface::Execute_GetCharacterOverlayMode(GetOwner()), Form, IALSXTCharacterInterface::Execute_GetCharacterLocomotionVariant(GetOwner()));															
 																	IAlsxtCharacterInterface::Execute_SetCharacterCombatStance(GetOwner(), ALSXTCombatStanceTags::Ready);
-																	DefensiveMode == ALSXTDefensiveModeTags::Anticipation;
+																	DefensiveMode = ALSXTDefensiveModeTags::Anticipation;
 																}
 																DefensiveModeState.Mode = DefensiveMode;
 																DefensiveModeState.AnticipationMode = DefensiveMode;
@@ -568,7 +568,7 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 																if (IAlsxtAIInterface::Execute_ShouldAIAvoid(GetOwner()))
 																{
 																	Montage = SelectImpactAnticipationMontage(Velocity, Stance, Side, Form, Health);
-																	DefensiveMode == ALSXTDefensiveModeTags::Avoiding;
+																	DefensiveMode = ALSXTDefensiveModeTags::Avoiding;
 																}
 																if (IAlsxtAIInterface::Execute_ShouldAIEnterCombatReadyMode(GetOwner()))
 																{
@@ -578,7 +578,7 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 																if (IAlsxtAIInterface::Execute_ShouldAIBlock(GetOwner()))
 																{
 																	Montage = SelectDefensiveMontage(ALSXTActionStrengthTags::Light, IAlsxtCharacterInterface::Execute_GetCharacterStance(GetOwner()), Side, Form, Health);
-																	DefensiveMode == ALSXTDefensiveModeTags::Anticipation;
+																	DefensiveMode = ALSXTDefensiveModeTags::Anticipation;
 																}
 																DefensiveModeState.Mode = DefensiveMode;
 																DefensiveModeState.AnticipationMode = ALSXTDefensiveModeTags::BraceForImpact;
@@ -594,7 +594,7 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 															if (IAlsxtAIInterface::Execute_ShouldAIAvoid(GetOwner()))
 															{
 																Montage = SelectImpactAnticipationMontage(Velocity, Stance, Side, Form, Health);
-																DefensiveMode == ALSXTDefensiveModeTags::Avoiding;
+																DefensiveMode = ALSXTDefensiveModeTags::Avoiding;
 
 															}
 															if (IAlsxtAIInterface::Execute_ShouldAIEnterCombatReadyMode(GetOwner()))
@@ -605,7 +605,7 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 															if (IAlsxtAIInterface::Execute_ShouldAIBlock(GetOwner()))
 															{
 																Montage = SelectDefensiveMontage(ALSXTActionStrengthTags::Light, IAlsxtCharacterInterface::Execute_GetCharacterStance(GetOwner()), Side, Form, Health);
-																DefensiveMode == ALSXTDefensiveModeTags::Anticipation;
+																DefensiveMode = ALSXTDefensiveModeTags::Anticipation;
 															}
 															DefensiveModeState.Mode = DefensiveMode;
 															DefensiveModeState.AnticipationMode = DefensiveMode;
@@ -621,14 +621,14 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 														{
 															Montage = SelectImpactAnticipationMontage(Velocity, Stance, Side, Form, Health);
 															// DefensiveModeState.Montage = Montage.Pose;
-															DefensiveMode == ALSXTDefensiveModeTags::Anticipation;
+															DefensiveMode = ALSXTDefensiveModeTags::Anticipation;
 														}
 														else
 														{
 															// Crowd Nav
 															Montage.Pose = SelectCrowdNavigationPose(Side, Form);
 															// DefensiveModeState.ObstaclePoseSet = SelectObstacleNavigationPoses(IALSXTCharacterInterface::Execute_GetCharacterOverlayMode(GetOwner()), CharacterCombatStance, Health);
-															DefensiveMode == ALSXTDefensiveModeTags::CrowdNavigation;
+															DefensiveMode = ALSXTDefensiveModeTags::CrowdNavigation;
 														}
 
 														DefensiveModeState.Mode = DefensiveMode;
@@ -643,7 +643,7 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 													if (IAlsxtCharacterInterface::Execute_GetCharacterGait(HitResult.GetActor()) == AlsGaitTags::Sprinting)
 													{
 														Montage = SelectImpactAnticipationMontage(Velocity, Stance, Side, Form, Health);
-														DefensiveMode == ALSXTDefensiveModeTags::Anticipation;
+														DefensiveMode = ALSXTDefensiveModeTags::Anticipation;
 													}
 													else
 													{
@@ -651,7 +651,7 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 														Montage.Pose = SelectCrowdNavigationPose(Side, Form);
 														// DefensiveModeState.ObstaclePoseSet = SelectObstacleNavigationPoses(IALSXTCharacterInterface::Execute_GetCharacterOverlayMode(GetOwner()), CharacterCombatStance, Health);
 														// DefensiveModeState.Montage = SelectCrowdNavigationPose(Side, Form);
-														DefensiveMode == ALSXTDefensiveModeTags::CrowdNavigation;
+														DefensiveMode = ALSXTDefensiveModeTags::CrowdNavigation;
 													}
 
 													DefensiveModeState.Mode = DefensiveMode;
@@ -673,7 +673,7 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 													if (IAlsxtCharacterInterface::Execute_GetCharacterGait(GetOwner()) == AlsGaitTags::Sprinting)
 													{
 														Montage = SelectImpactAnticipationMontage(Velocity, Stance, Side, Form, Health);
-														DefensiveMode == ALSXTDefensiveModeTags::Anticipation;
+														DefensiveMode = ALSXTDefensiveModeTags::Anticipation;
 														DefensiveModeState.Mode = ALSXTDefensiveModeTags::Anticipation;
 														DefensiveModeState.AnticipationMode = ALSXTDefensiveModeTags::BraceForImpact;
 														// DefensiveModeState.Montage = Montage.Pose;
@@ -681,7 +681,7 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 													else
 													{
 														Montage = SelectDefensiveMontage(ALSXTActionStrengthTags::Medium, Stance, Side, Form, Health);
-														DefensiveMode == ALSXTDefensiveModeTags::Anticipation;
+														DefensiveMode = ALSXTDefensiveModeTags::Anticipation;
 														DefensiveModeState.Mode = ALSXTDefensiveModeTags::Anticipation;
 														DefensiveModeState.AnticipationMode = ALSXTDefensiveModeTags::Blocking;
 													}
@@ -694,7 +694,7 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 													if (IAlsxtCharacterInterface::Execute_GetCharacterGait(HitResult.GetActor()) == AlsGaitTags::Sprinting)
 													{
 														Montage = SelectImpactAnticipationMontage(Velocity, Stance, Side, Form, Health);
-														DefensiveMode == ALSXTDefensiveModeTags::Anticipation;
+														DefensiveMode = ALSXTDefensiveModeTags::Anticipation;
 														DefensiveModeState.Mode = ALSXTDefensiveModeTags::Anticipation;
 														DefensiveModeState.AnticipationMode = ALSXTDefensiveModeTags::BraceForImpact;
 														IAlsxtCharacterInterface::Execute_SetCharacterDefensiveModeState(GetOwner(), DefensiveModeState);
@@ -860,8 +860,8 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 														// DefensiveModeState.ObstaclePose = Montage.Pose;
 														DefensiveModeState.Mode = ALSXTDefensiveModeTags::ObstacleNavigation;
 														DefensiveModeState.ObstacleMode = ALSXTDefensiveModeTags::CrowdNavigation;
-														DefensiveMode == ALSXTDefensiveModeTags::CrowdNavigation;
-													}												
+														DefensiveMode = ALSXTDefensiveModeTags::CrowdNavigation;
+													}
 												}
 												IAlsxtCharacterInterface::Execute_SetCharacterDefensiveModeState(GetOwner(), DefensiveModeState);
 												// IALSXTCharacterInterface::Execute_SetCharacterDefensiveMode(GetOwner(), DefensiveMode);
@@ -970,7 +970,7 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 										DefensiveModeState.ObstacleMode = ALSXTDefensiveModeTags::CrowdNavigation;
 										DefensiveModeState.ObstacleSide = LocationToImpactSide(AnticipationPoint);
 										DefensiveModeState.ObstacleHeight = LocationToImpactHeight(AnticipationPoint);
-										DefensiveMode == ALSXTDefensiveModeTags::CrowdNavigation;
+										DefensiveMode = ALSXTDefensiveModeTags::CrowdNavigation;
 									}
 									IAlsxtCharacterInterface::Execute_SetCharacterDefensiveModeState(GetOwner(), DefensiveModeState);
 									IAlsxtCharacterInterface::Execute_SetCharacterDefensiveMode(GetOwner(), DefensiveMode);
@@ -1067,7 +1067,7 @@ void UAlsxtImpactReactionComponent::ObstacleTrace()
 										DefensiveModeState.ObstacleMode = ALSXTDefensiveModeTags::CrowdNavigation;
 										DefensiveModeState.ObstacleSide = LocationToImpactSide(AnticipationPoint);
 										DefensiveModeState.ObstacleHeight = LocationToImpactHeight(AnticipationPoint);
-										DefensiveMode == ALSXTDefensiveModeTags::ObstacleNavigation;
+										DefensiveMode = ALSXTDefensiveModeTags::ObstacleNavigation;
 
 										FAlsxtDefensiveModeState PreviousDefensiveModeState = IAlsxtCharacterInterface::Execute_GetCharacterDefensiveModeState(GetOwner());
 
@@ -4454,7 +4454,7 @@ UNiagaraSystem* UAlsxtImpactReactionComponent::GetImpactPointParticle(FDoubleHit
 
 FALSXTCharacterSound UAlsxtImpactReactionComponent::GetAttackReactionSound(FDoubleHitResult Hit)
 {
-	FALSXTCharacterSound FoundAttackReactionSound{ nullptr };
+	FALSXTCharacterSound FoundAttackReactionSound{};
 	UAlsxtImpactReactionSettings* SelectedImpactReactionSettings = IAlsxtCollisionInterface::Execute_SelectImpactReactionSettings(GetOwner());
 
 	return FoundAttackReactionSound;

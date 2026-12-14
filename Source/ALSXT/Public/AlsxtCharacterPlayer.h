@@ -5,6 +5,7 @@
 
 #include "CoreMinimal.h"
 #include "AlsxtCharacter.h"
+#include "EnhancedInputComponent.h"
 #include "AbilitySystem/PlayerState/AlsxtPlayerState.h"
 #include "AlsxtCharacterPlayer.generated.h"
 

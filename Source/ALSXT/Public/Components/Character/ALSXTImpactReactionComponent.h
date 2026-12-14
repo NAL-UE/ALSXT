@@ -8,7 +8,6 @@
 #include "Animation/AnimInstance.h"
 #include "Components/CapsuleComponent.h"
 #include "Chaos/ChaosEngineInterface.h"
-#include "Particles/ParticleSystemComponent.h"
 #include "NiagaraSystem.h"
 #include "NiagaraFunctionLibrary.h"
 #include "Components/AudioComponent.h" 

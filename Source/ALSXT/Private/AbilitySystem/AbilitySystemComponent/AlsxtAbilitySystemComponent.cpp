@@ -103,7 +103,7 @@ void UAlsxtAbilitySystemComponent::ChangeLevel_Implementation(const float Desire
 	// Update all Abilities. They won't be Ended if active when this change happens.
 	for (FGameplayAbilitySpec& ActivatableAbility : GetActivatableAbilities())
 	{
-		if (!ActivatableAbility.Level == NewLevelInt)
+		if (ActivatableAbility.Level != NewLevelInt)
 		{
 			continue;
 		}
@@ -242,7 +242,7 @@ FActiveGameplayEffectHandle UAlsxtAbilitySystemComponent::ApplyGameplayEffectSpe
  	// Grant Attribute Sets if the array isn't empty.
  	if (!InitializationData.Get()->AbilitySystemInitializationData.AttributeSets.IsEmpty())
  	{
- 		for (const TSubclassOf<UAttributeSet> AttributeSetClass : InitializationData.Get()->AbilitySystemInitializationData.AttributeSets)
+ 		for (const TSubclassOf<UAttributeSet>& AttributeSetClass : InitializationData.Get()->AbilitySystemInitializationData.AttributeSets)
  		{
  			GetOrCreateAttributeSet(AttributeSetClass);
  		}
@@ -263,7 +263,7 @@ FActiveGameplayEffectHandle UAlsxtAbilitySystemComponent::ApplyGameplayEffectSpe
  	// Grant Gameplay Abilities if the array isn't empty.
  	if (!InitializationData.Get()->AbilitySystemInitializationData.GameplayAbilities.IsEmpty())
  	{
- 		for (const TSubclassOf<UGameplayAbility> GameplayAbility : InitializationData.Get()->AbilitySystemInitializationData.GameplayAbilities)
+ 		for (const TSubclassOf<UGameplayAbility>& GameplayAbility : InitializationData.Get()->AbilitySystemInitializationData.GameplayAbilities)
  		{
  			FGameplayAbilitySpec AbilitySpec = FGameplayAbilitySpec(GameplayAbility, 0, INDEX_NONE, this);
  			

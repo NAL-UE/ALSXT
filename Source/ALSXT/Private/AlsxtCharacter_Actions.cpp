@@ -241,7 +241,7 @@ bool AAlsxtCharacter::TryStartVaulting(const FAlsxtVaultingTraceSettings& TraceS
 			ActorYawAngle + FMath::ClampAngle(ForwardTraceDeltaAngle, -ALSXTSettings->Vaulting.MaxReachAngle, ALSXTSettings->Vaulting.MaxReachAngle))
 	};
 
-	static const FName ForwardTraceTag{__FUNCTION__ TEXT(" (Forward Trace)")};
+	static const FName ForwardTraceTag{TEXT("TryStartVaulting (Forward Trace)")};
 	auto ForwardTraceStart{CapsuleBottomLocation - ForwardTraceDirection * CapsuleRadius};
 	ForwardTraceStart.Z += (TraceSettings.LedgeHeight.X + TraceSettings.LedgeHeight.Y) *
 		0.5f * CapsuleScale - UCharacterMovementComponent::MAX_FLOOR_DIST;
@@ -295,7 +295,7 @@ bool AAlsxtCharacter::TryStartVaulting(const FAlsxtVaultingTraceSettings& TraceS
 	
 	// Set Local Variables
 	FHitResult DepthTraceHit;
-	static const FName DepthTraceTag{ __FUNCTION__ TEXT(" (Depth Trace)") };
+	static const FName DepthTraceTag{ TEXT("TryStartVaulting (Depth Trace)") };
 	FVector HitLocation = ForwardTraceHit.ImpactPoint;
 	FVector HitNormal = ForwardTraceHit.ImpactNormal;
 	FVector DepthStartLocation = HitLocation + (ForwardTraceHit.ImpactNormal * (TraceSettings.MaxDepth * -1));
@@ -334,7 +334,7 @@ bool AAlsxtCharacter::TryStartVaulting(const FAlsxtVaultingTraceSettings& TraceS
 
 	// Trace downward from the first trace's impact point and determine if the hit location is walkable.
 
-	static const FName DownwardTraceTag{__FUNCTION__ TEXT(" (Downward Trace)")};
+	static const FName DownwardTraceTag{TEXT("TryStartVaulting (Downward Trace)")};
 
 	const auto TargetLocationOffset{
 		FVector2D{ForwardTraceHit.ImpactNormal.GetSafeNormal2D()} * (TraceSettings.TargetLocationOffset * CapsuleScale)
@@ -420,7 +420,7 @@ bool AAlsxtCharacter::TryStartVaulting(const FAlsxtVaultingTraceSettings& TraceS
 
 	// Vaulting Room Trace Hit Result
 	FHitResult LandingTraceHit;
-	static const FName LandingTraceTag{ __FUNCTION__ TEXT(" (Landing Trace)") };
+	static const FName LandingTraceTag{ TEXT("TryStartVaulting (Landing Trace)") };
 
 	// Set Local Variables
 	// const FVector LandingStartLocation{	TargetCapsuleLocation + (DepthTraceHit.Normal * 60) + (DownwardTraceHit.Normal * -(CapsuleHalfHeight * 1)) };
@@ -469,7 +469,7 @@ bool AAlsxtCharacter::TryStartVaulting(const FAlsxtVaultingTraceSettings& TraceS
 	FHitResult LandingPoint;
 	FVector LandingPointLocation;
 	FAlsxtVaultingParameters Parameters;
-	static const FName LandingLocationTraceTag{ __FUNCTION__ TEXT(" (Landing Location Trace)") };
+	static const FName LandingLocationTraceTag{ TEXT("TryStartVaulting (Landing Location Trace)") };
 
 	// Trace for Landing Location
 

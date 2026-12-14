@@ -6,6 +6,8 @@
 #include "AbilitySystem/Data/AlsxtGasGameplayTags.h"
 #include "Net/UnrealNetwork.h"
 
+#include UE_INLINE_GENERATED_CPP_BY_NAME(AlsxtStrengthAttributeSet)
+
 UAlsxtStrengthAttributeSet::UAlsxtStrengthAttributeSet()
 {
 	MaximumStrength = 1.0f;
